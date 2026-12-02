@@ -1,7 +1,7 @@
 class TransaksiModel {
   final double subtotal;
-  final double harga;
-  final double jumlah;
+  final int harga;
+  final int jumlah;
   final double pajak;
   final double total;
 
@@ -13,11 +13,17 @@ class TransaksiModel {
     required this.total,
   });
 
-  factory TransaksiModel.hitung(double subtotal, jumlah) {
-    double harga = subtotal * jumlah;
+  factory TransaksiModel.hitung(int harga, int jumlah) {
+    double subtotal = (harga * jumlah).toDouble();
     double pajak = subtotal * 0.05;
     double total = subtotal + pajak;
 
-    return TransaksiModel(subtotal: subtotal, pajak: pajak, total: total, harga: harga, jumlah: jumlah);
+    return TransaksiModel(
+      subtotal: subtotal,
+      pajak: pajak,
+      total: total,
+      harga: harga,
+      jumlah: jumlah,
+    );
   }
 }

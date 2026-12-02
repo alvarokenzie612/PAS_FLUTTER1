@@ -2,7 +2,7 @@ class MakananModel {
   int id;
   String gambar;
   String nama;
-  String harga;
+  int harga;
   String deskripsi;
 
   MakananModel({

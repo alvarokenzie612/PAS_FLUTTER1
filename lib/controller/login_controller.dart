@@ -9,7 +9,6 @@ class LoginController extends GetxController {
   TextEditingController txtPassword = TextEditingController();
 
   var isLoading = false.obs;
-
   var loginModel = Rxn<LoginModel>();
 
   void login() async {
@@ -37,7 +36,7 @@ class LoginController extends GetxController {
 
           if (loginModel.value?.status == true) {
             Get.snackbar("Berhasil", loginModel.value!.message.toString());
-            Get.offAllNamed(Routes.home);
+            Get.offAllNamed(Routes.menuDrawer);
           } else {
             Get.snackbar("Gagal", loginModel.value!.message.toString());
           }

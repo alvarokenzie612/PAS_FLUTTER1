@@ -1,12 +1,6 @@
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
-
-//import 'kalkulator_page_new.dart';
-
 import 'package:pas_flutter/routes.dart';
-
-//import 'pages/list_produk_page.dart';
 
 void main() {
   runApp(const MyApp());

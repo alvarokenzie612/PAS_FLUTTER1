@@ -16,7 +16,7 @@ class PremController extends GetxController {
     try {
       isLoading.value = true;
       final url = Uri.parse(
-        "https://www.thesportsdb.com/api/v1/json/123/search_all_teams.php? l=English%20Premier%20League",
+        "https://www.thesportsdb.com/api/v1/json/123/search_all_teams.php?l=English%20Premier%20League",
       );
 
       final response = await http.get(url);

@@ -7,7 +7,7 @@ class MenuDrawerPage extends StatelessWidget {
 
   final menuDrawerController = Get.put(MenuDrawerController());
 
-  final List<String> judulHalaman = ['Home', 'Profile', 'Feat'];
+  final List<String> judulHalaman = ['Home', 'Feat', 'Profile'];
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +47,17 @@ class MenuDrawerPage extends StatelessWidget {
                 },
               ),
               ListTile(
+                leading: const Icon(Icons.sports_soccer, color: Colors.white),
+                title: const Text(
+                  'Feat',
+                  style: TextStyle(color: Colors.white),
+                ),
+                onTap: () {
+                  Get.back();
+                  menuDrawerController.changeIndex(1);
+                },
+              ),
+              ListTile(
                 leading: const Icon(Icons.person, color: Colors.white),
                 title: const Text(
                   'Profile',
@@ -55,17 +66,6 @@ class MenuDrawerPage extends StatelessWidget {
                 onTap: () {
                   Get.back();
                   menuDrawerController.changeIndex(2);
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.sports_soccer, color: Colors.white),
-                title: const Text(
-                  'Feat',
-                  style: TextStyle(color: Colors.white),
-                ),
-                onTap: () {
-                  Get.back();
-                  menuDrawerController.changeIndex(3);
                 },
               ),
             ],

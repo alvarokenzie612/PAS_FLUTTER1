@@ -21,8 +21,38 @@ class MyImageView extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(borderRadius),
       child: Container(
-        color: Colors.white,
-        child: Image.asset(imageUrl, width: width, height: height, fit: fit),
+        width: width,
+        height: height,
+        color: const Color(0xFF2C2C2C),
+        child: imageUrl.startsWith('http')
+            ? Image.network(
+                imageUrl,
+                width: width,
+                height: height,
+                fit: fit,
+                errorBuilder: (context, error, stackTrace) {
+                  return const Icon(
+                    Icons.restaurant,
+                    color: Colors.white,
+                    size: 40,
+                  );
+                },
+              )
+            : imageUrl.isNotEmpty
+            ? Image.asset(
+                imageUrl,
+                width: width,
+                height: height,
+                fit: fit,
+                errorBuilder: (context, error, stackTrace) {
+                  return const Icon(
+                    Icons.restaurant,
+                    color: Colors.white,
+                    size: 40,
+                  );
+                },
+              )
+            : const Icon(Icons.restaurant, color: Colors.white, size: 40),
       ),
     );
   }
